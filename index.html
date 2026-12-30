@@ -3,27 +3,29 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
   <title>AR Clock</title>
 
   <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
 </head>
 
 <body>
-    <a-scene
+  <a-scene
     xr-mode-ui="enabled: true"
-    webxr="referenceSpaceType: local-floor"
+    webxr="referenceSpaceType: local"
     renderer="alpha: true">
 
-    <a-text
+    <a-camera>
+      <a-text
         id="clock"
         value="00:00:00"
-        position="0 0 -1"
+        position="0 0 -1.5"
         align="center"
         color="#FFFFFF"
         width="2">
-    </a-text>
-    
+      </a-text>
+    </a-camera>
 
   </a-scene>
 
@@ -36,14 +38,12 @@
         { hour12: false }
       );
 
-      document
-        .getElementById('clock')
+      document.getElementById('clock')
         .setAttribute('value', time);
     }
 
     updateClock();
     setInterval(updateClock, 1000);
   </script>
-
 </body>
 </html>
