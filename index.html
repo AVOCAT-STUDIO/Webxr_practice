@@ -4,20 +4,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First AR</title>
+  <title>AR Clock</title>
+
   <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
 </head>
 
 <body>
-  <a-scene>
-    <a-box
-      position="0 1.5 -2"
-      rotation="0 45 0"
-      width="0.3"
-      height="0.3"
-      depth="0.3"
-      color="#4CC3D9">
-    </a-box>
+
+  <a-scene
+    background="color: #202020"
+    xr-mode-ui="enabled: true"
+    webxr="referenceSpaceType: local-floor">
+
+    <a-text
+      id="clock"
+      value="00:00:00"
+      position="0 1.6 -1.5"
+      align="center"
+      color="#FFFFFF"
+      width="3">
+    </a-text>
+
   </a-scene>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+
+      const time = now.toLocaleTimeString(
+        'en-GB',
+        { hour12: false }
+      );
+
+      document
+        .getElementById('clock')
+        .setAttribute('value', time);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
 </body>
 </html>
