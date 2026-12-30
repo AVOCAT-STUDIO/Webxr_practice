@@ -6,7 +6,7 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-  <title>AR Clock V6</title>
+  <title>AR Clock Comparison V7</title>
 
   <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
 </head>
@@ -23,32 +23,69 @@
     <a-camera
       position="0 0 0"
       wasd-controls-enabled="false">
+
+      <!-- HEAD-LOCKED 시계 -->
+
+      <a-entity
+        id="headPanel"
+        position="0 0.18 -1">
+
+        <a-plane
+          width="0.5"
+          height="0.16"
+          color="#142C38"
+          material="shader: flat; opacity: 0.9">
+        </a-plane>
+
+        <a-text
+          value="HEAD-LOCKED"
+          position="0 0.045 0.005"
+          align="center"
+          color="#4CC3D9"
+          width="0.9">
+        </a-text>
+
+        <a-text
+          id="headClock"
+          value="00:00:00"
+          position="0 -0.025 0.005"
+          align="center"
+          color="#FFFFFF"
+          width="1.4">
+        </a-text>
+
+      </a-entity>
+
     </a-camera>
 
-    <!-- 공간 고정형 시계 -->
+    <!-- WORLD-LOCKED 시계 -->
 
     <a-entity
-      id="clockPanel"
-      position="0 0 -1">
-
-      <!-- 시계 배경 -->
+      id="worldPanel"
+      position="0 -0.18 -1">
 
       <a-plane
         width="0.5"
-        height="0.18"
-        color="#151515"
-        material="shader: flat; opacity: 0.85">
+        height="0.16"
+        color="#392B20"
+        material="shader: flat; opacity: 0.9">
       </a-plane>
 
-      <!-- 시계 텍스트 -->
+      <a-text
+        value="WORLD-LOCKED"
+        position="0 0.045 0.005"
+        align="center"
+        color="#FFB454"
+        width="0.9">
+      </a-text>
 
       <a-text
-        id="clock"
+        id="worldClock"
         value="00:00:00"
-        position="0 0 0.005"
+        position="0 -0.025 0.005"
         align="center"
         color="#FFFFFF"
-        width="1.5">
+        width="1.4">
       </a-text>
 
     </a-entity>
@@ -65,7 +102,11 @@
       );
 
       document
-        .getElementById('clock')
+        .getElementById('headClock')
+        .setAttribute('value', time);
+
+      document
+        .getElementById('worldClock')
         .setAttribute('value', time);
 
     }
@@ -78,4 +119,5 @@
 
 </body>
 </html>
+
 
