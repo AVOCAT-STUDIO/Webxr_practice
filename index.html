@@ -6,7 +6,7 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-  <title>AR Clock</title>
+  <title>AR Clock V6</title>
 
   <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
 </head>
@@ -18,18 +18,40 @@
     webxr="referenceSpaceType: local"
     renderer="alpha: true">
 
-    <a-camera>
+    <!-- 사용자 카메라 -->
+
+    <a-camera
+      position="0 0 0"
+      wasd-controls-enabled="false">
+    </a-camera>
+
+    <!-- 공간 고정형 시계 -->
+
+    <a-entity
+      id="clockPanel"
+      position="0 0 -1">
+
+      <!-- 시계 배경 -->
+
+      <a-plane
+        width="0.5"
+        height="0.18"
+        color="#151515"
+        material="shader: flat; opacity: 0.85">
+      </a-plane>
+
+      <!-- 시계 텍스트 -->
 
       <a-text
         id="clock"
         value="00:00:00"
-        position="0 0 -1.5"
+        position="0 0 0.005"
         align="center"
         color="#FFFFFF"
-        width="2">
+        width="1.5">
       </a-text>
 
-    </a-camera>
+    </a-entity>
 
   </a-scene>
 
@@ -37,9 +59,7 @@
 
     function updateClock() {
 
-      const now = new Date();
-
-      const time = now.toLocaleTimeString(
+      const time = new Date().toLocaleTimeString(
         'en-GB',
         { hour12: false }
       );
